@@ -15,6 +15,8 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private bool _reallyExiting; // true once the user picks tray "Exit". Lets the close go through
     private readonly IServiceProvider _services;
     private readonly Dictionary<string, Rect> _restoreBounds = new();
+    private bool _compactPanels;
+    private bool _isApplyingLayout;
 
     public MainWindow(MainViewModel viewModel, IServiceProvider services, SettingsService settings)
     {
@@ -31,10 +33,12 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         InitializeTrayIcon();
         Closing += OnWindowClosing;
 
+        DesktopCanvas.SizeChanged += DesktopCanvas_SizeChanged;
+
         Loaded += async (_, _) =>
         {
-            StoreWindow.Visibility = Visibility.Visible;
-            LibraryWindow.Visibility = Visibility.Visible;
+            LoadLayoutPreference();
+            ApplyDesktopLayout();
             try { await viewModel.InitializeAsync(); }
             catch { /* auth restore failed (e.g. offline). UI still loads as guest */ }
         };
@@ -137,7 +141,8 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             : pageType == typeof(DownloadView) ? "ADD TO LIBRARY"
             : pageType == typeof(ManageView) ? "LIBRARY" : "WORKSPACE";
         LibraryWindow.Visibility = Visibility.Visible;
-        FocusWindow(LibraryWindow);
+        if (_compactPanels) FocusWindow(LibraryWindow);
+        else StoreWindow.Visibility = Visibility.Collapsed;
     }
 
     public void NavigateToHome() => ShowPage(typeof(HomeView));
@@ -211,16 +216,18 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
 
     private void DesktopStore_Click(object sender, RoutedEventArgs e)
     {
-        StoreHost.Content = _services.GetRequiredService<DownloadView>();
-        StoreWindow.Visibility = Visibility.Visible;
-        FocusWindow(StoreWindow);
+        if (_compactPanels)
+        {
+            StoreHost.Content = _services.GetRequiredService<DownloadView>();
+            StoreWindow.Visibility = Visibility.Visible;
+            FocusWindow(StoreWindow);
+        }
+        else ShowPage(typeof(DownloadView));
     }
 
     private void DesktopLibrary_Click(object sender, RoutedEventArgs e)
     {
-        LibraryHost.Content = _services.GetRequiredService<ManageView>();
-        LibraryWindow.Visibility = Visibility.Visible;
-        FocusWindow(LibraryWindow);
+        ShowPage(typeof(ManageView));
     }
 
     private void DesktopSettings_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(SettingsView));
@@ -230,6 +237,80 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private void DesktopPlugin_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(PluginView));
     private void DesktopDownloads_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(DownloadsView));
     private void DesktopFixes_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(FixesView));
+
+
+    private string LayoutPreferencePath => System.IO.Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "LuaTools", "desktop-layout.txt");
+
+    private void LoadLayoutPreference()
+    {
+        try
+        {
+            _compactPanels = System.IO.File.Exists(LayoutPreferencePath)
+                && System.IO.File.ReadAllText(LayoutPreferencePath).Trim()
+                    .Equals("floating", StringComparison.OrdinalIgnoreCase);
+        }
+        catch { _compactPanels = false; }
+    }
+
+    private void SaveLayoutPreference()
+    {
+        try
+        {
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(LayoutPreferencePath)!);
+            System.IO.File.WriteAllText(LayoutPreferencePath, _compactPanels ? "floating" : "workspace");
+        }
+        catch { }
+    }
+
+    private void ApplyDesktopLayout()
+    {
+        if (DesktopCanvas.ActualWidth <= 0 || DesktopCanvas.ActualHeight <= 0) return;
+        _isApplyingLayout = true;
+        try
+        {
+            LayoutModeButton.Content = _compactPanels ? "FLOATING PANELS: ON" : "FLOATING PANELS: OFF";
+            if (_compactPanels)
+            {
+                StoreWindow.Visibility = Visibility.Visible;
+                LibraryWindow.Visibility = Visibility.Visible;
+                Canvas.SetLeft(StoreWindow, 24);
+                Canvas.SetTop(StoreWindow, 24);
+                StoreWindow.Width = 550;
+                StoreWindow.Height = 370;
+                Canvas.SetLeft(LibraryWindow, Math.Max(40, DesktopCanvas.ActualWidth - 660));
+                Canvas.SetTop(LibraryWindow, 110);
+                LibraryWindow.Width = 620;
+                LibraryWindow.Height = 440;
+                FocusWindow(LibraryWindow);
+            }
+            else
+            {
+                StoreWindow.Visibility = Visibility.Collapsed;
+                LibraryWindow.Visibility = Visibility.Visible;
+                Canvas.SetLeft(LibraryWindow, 12);
+                Canvas.SetTop(LibraryWindow, 12);
+                LibraryWindow.Width = Math.Max(560, DesktopCanvas.ActualWidth - 24);
+                LibraryWindow.Height = Math.Max(420, DesktopCanvas.ActualHeight - 24);
+                FocusWindow(LibraryWindow);
+            }
+        }
+        finally { _isApplyingLayout = false; }
+    }
+
+    private void LayoutMode_Click(object sender, RoutedEventArgs e)
+    {
+        _compactPanels = !_compactPanels;
+        SaveLayoutPreference();
+        ApplyDesktopLayout();
+    }
+
+    private void DesktopCanvas_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (!_compactPanels && !_isApplyingLayout)
+            ApplyDesktopLayout();
+    }
 
     // "Restart Steam" is an action, not a page: run the command, don't leave it selected.
     private void RestartSteam_Click(object sender, RoutedEventArgs e)
