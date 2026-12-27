@@ -289,9 +289,9 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             {
                 StoreWindow.Visibility = Visibility.Collapsed;
                 LibraryWindow.Visibility = Visibility.Visible;
-                Canvas.SetLeft(LibraryWindow, 12);
-                Canvas.SetTop(LibraryWindow, 12);
-                LibraryWindow.Width = Math.Max(560, DesktopCanvas.ActualWidth - 24);
+                Canvas.SetLeft(LibraryWindow, 164);
+                Canvas.SetTop(LibraryWindow, 18);
+                LibraryWindow.Width = Math.Max(560, DesktopCanvas.ActualWidth - 182);
                 LibraryWindow.Height = Math.Max(420, DesktopCanvas.ActualHeight - 24);
                 FocusWindow(LibraryWindow);
             }
