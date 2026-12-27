@@ -31,7 +31,7 @@
    </Canvas>
 
    <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12,14,0,0" Padding="8"
-           Background="#D91B1B1B" BorderBrush="#553FFFFFF" BorderThickness="1" CornerRadius="10"
+           Background="#D91B1B1B" BorderBrush="#55FFFFFF" BorderThickness="1" CornerRadius="10"
            Panel.ZIndex="20">
     <UniformGrid Columns="2" Rows="5" Width="132">
      <Button Click="DesktopHome_Click" ToolTip="Home" Margin="3" Padding="7" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource PixelTextBrush}"><StackPanel><ui:SymbolIcon Symbol="Home24" FontSize="27" HorizontalAlignment="Center"/><TextBlock Text="Home" FontSize="10" HorizontalAlignment="Center"/></StackPanel></Button>
