@@ -25,7 +25,8 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         DataContext = viewModel;
 
         StoreHost.Content = services.GetRequiredService<DownloadView>();
-        LibraryHost.Content = services.GetRequiredService<ManageView>();
+        LibraryHost.Content = services.GetRequiredService<HomeView>();
+        WorkspaceTitle.Text = "HOME";
 
         InitializeTrayIcon();
         Closing += OnWindowClosing;
@@ -126,10 +127,20 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private void ShowPage(Type pageType)
     {
         LibraryHost.Content = _services.GetRequiredService(pageType);
+        WorkspaceTitle.Text = pageType == typeof(HomeView) ? "HOME"
+            : pageType == typeof(DownloadsView) ? "DOWNLOADS"
+            : pageType == typeof(BuildsView) ? "BUILDS"
+            : pageType == typeof(FixesView) ? "FIXES"
+            : pageType == typeof(PluginView) ? "PLUGIN MANAGER"
+            : pageType == typeof(ModeView) ? "MODE"
+            : pageType == typeof(SettingsView) ? "SETTINGS"
+            : pageType == typeof(DownloadView) ? "ADD TO LIBRARY"
+            : pageType == typeof(ManageView) ? "LIBRARY" : "WORKSPACE";
         LibraryWindow.Visibility = Visibility.Visible;
         FocusWindow(LibraryWindow);
     }
 
+    public void NavigateToHome() => ShowPage(typeof(HomeView));
     public void NavigateToAdd() => ShowPage(typeof(DownloadView));
     public void NavigateToDownloads() => ShowPage(typeof(DownloadsView));
     public void NavigateToManage() => ShowPage(typeof(ManageView));
@@ -196,12 +207,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         FocusWindow(window);
     }
 
-    private void DesktopHome_Click(object sender, RoutedEventArgs e)
-    {
-        StoreWindow.Visibility = Visibility.Visible;
-        LibraryWindow.Visibility = Visibility.Visible;
-        FocusWindow(LibraryWindow);
-    }
+    private void DesktopHome_Click(object sender, RoutedEventArgs e) => NavigateToHome();
 
     private void DesktopStore_Click(object sender, RoutedEventArgs e)
     {
@@ -218,7 +224,10 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     }
 
     private void DesktopSettings_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(SettingsView));
-    private void DesktopSetup_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(BuildsView));
+    private void DesktopSetup_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(HomeView));
+    private void DesktopBuilds_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(BuildsView));
+    private void DesktopMode_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(ModeView));
+    private void DesktopPlugin_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(PluginView));
     private void DesktopDownloads_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(DownloadsView));
     private void DesktopFixes_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(FixesView));
 
