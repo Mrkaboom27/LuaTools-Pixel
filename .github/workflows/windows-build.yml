@@ -11,19 +11,13 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-
-      - name: Install .NET 8 SDK
-        uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-
-      - name: Restore
+      - name: Restore solution
         run: dotnet restore LuaToolsGui.sln
-
       - name: Build application
         run: dotnet build src/LuaToolsGui/LuaToolsGui.csproj --configuration Release --no-restore
-
       - name: Run tests
         run: dotnet test tests/LuaToolsGui.Tests/LuaToolsGui.Tests.csproj --configuration Release --no-restore

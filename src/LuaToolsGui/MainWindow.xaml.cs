@@ -130,6 +130,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
 
     private void ShowPage(Type pageType)
     {
+        StartMenuPanel.Visibility = Visibility.Collapsed;
         LibraryHost.Content = _services.GetRequiredService(pageType);
         WorkspaceTitle.Text = pageType == typeof(HomeView) ? "HOME"
             : pageType == typeof(DownloadsView) ? "DOWNLOADS"
@@ -212,10 +213,28 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         FocusWindow(window);
     }
 
+    private void StartMenu_Click(object sender, RoutedEventArgs e)
+    {
+        StartMenuPanel.Visibility = StartMenuPanel.Visibility == Visibility.Visible
+            ? Visibility.Collapsed : Visibility.Visible;
+        if (StartMenuPanel.Visibility == Visibility.Visible)
+            StartMenuPanel.Focus();
+    }
+
+    private void StartMenuClose_Click(object sender, RoutedEventArgs e)
+        => StartMenuPanel.Visibility = Visibility.Collapsed;
+
+    private void ExitFromStartMenu_Click(object sender, RoutedEventArgs e)
+    {
+        StartMenuPanel.Visibility = Visibility.Collapsed;
+        ExitApp();
+    }
+
     private void DesktopHome_Click(object sender, RoutedEventArgs e) => NavigateToHome();
 
     private void DesktopStore_Click(object sender, RoutedEventArgs e)
     {
+        StartMenuPanel.Visibility = Visibility.Collapsed;
         if (_compactPanels)
         {
             StoreHost.Content = _services.GetRequiredService<DownloadView>();
@@ -233,6 +252,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private void DesktopSettings_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(SettingsView));
     private void DesktopSetup_Click(object sender, RoutedEventArgs e)
     {
+        StartMenuPanel.Visibility = Visibility.Collapsed;
         if (DataContext is MainViewModel viewModel)
             viewModel.Onboarding.IsOpen = true;
     }

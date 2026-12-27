@@ -46,9 +46,53 @@
      <Button Click="DesktopSetup_Click" ToolTip="Setup and repair" Margin="3" Padding="7" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource PixelTextBrush}"><StackPanel><ui:SymbolIcon Symbol="WrenchScrewdriver24" FontSize="27" HorizontalAlignment="Center"/><TextBlock Text="Setup" FontSize="10" HorizontalAlignment="Center"/></StackPanel></Button>
     </UniformGrid>
    </Border>
+   <Border x:Name="StartMenuPanel"
+           Width="326" Height="456" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+           Margin="12,0,0,12" Padding="14"
+           Background="{DynamicResource PixelSurfaceBrush}"
+           BorderBrush="{DynamicResource PixelAccentBrush}" BorderThickness="1"
+           Panel.ZIndex="40" Visibility="Collapsed">
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Grid>
+      <StackPanel>
+       <TextBlock Text="LUA DESKTOP" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PixelMutedTextBrush}"/>
+       <TextBlock Text="Start" FontSize="25" FontWeight="SemiBold" Margin="0,2,0,0"/>
+      </StackPanel>
+      <Button Grid.Column="1" Content="×" Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Top"
+              Click="StartMenuClose_Click" Background="Transparent" BorderBrush="{DynamicResource PixelBorderBrush}"/>
+     </Grid>
+     <TextBlock Grid.Row="1" Text="PINNED" FontSize="10" FontWeight="Bold"
+                Foreground="{DynamicResource PixelMutedTextBrush}" Margin="0,18,0,8"/>
+     <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+      <UniformGrid Columns="2">
+       <Button Content="⌂   Home" Click="DesktopHome_Click" Margin="2" Padding="10" HorizontalContentAlignment="Left"/>
+       <Button Content="▤   Store" Click="DesktopStore_Click" Margin="2" Padding="10" HorizontalContentAlignment="Left"/>
+       <Button Content="▣   Library" Click="DesktopLibrary_Click" Margin="2" Padding="10" HorizontalContentAlignment="Left"/>
+       <Button Content="↓   Downloads" Click="DesktopDownloads_Click" Margin="2" Padding="10" HorizontalContentAlignment="Left"/>
+       <Button Content="▧   Builds" Click="DesktopBuilds_Click" Margin="2" Padding="10" HorizontalContentAlignment="Left"/>
+       <Button Content="◇   Fixes" Click="DesktopFixes_Click" Margin="2" Padding="10" HorizontalContentAlignment="Left"/>
+       <Button Content="☁   Mode" Click="DesktopMode_Click" Margin="2" Padding="10" HorizontalContentAlignment="Left"/>
+       <Button Content="⊞   Plugins" Click="DesktopPlugin_Click" Margin="2" Padding="10" HorizontalContentAlignment="Left"/>
+       <Button Content="⚙   Settings" Click="DesktopSettings_Click" Margin="2" Padding="10" HorizontalContentAlignment="Left"/>
+       <Button Content="⌁   Setup" Click="DesktopSetup_Click" Margin="2" Padding="10" HorizontalContentAlignment="Left"/>
+      </UniformGrid>
+     </ScrollViewer>
+     <Grid Grid.Row="3" Margin="0,12,0,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel>
+       <TextBlock Text="LuaTools for Windows" FontSize="12" FontWeight="SemiBold"/>
+       <TextBlock Text="Desktop environment" FontSize="10" Foreground="{DynamicResource PixelMutedTextBrush}"/>
+      </StackPanel>
+      <Button Grid.Column="1" Content="Power  ⏻" Click="ExitFromStartMenu_Click" Padding="10,6"
+              VerticalAlignment="Center" Background="{DynamicResource PixelSurfaceHoverBrush}"
+              BorderBrush="{DynamicResource PixelBorderBrush}"/>
+     </Grid>
+    </Grid>
+   </Border>
    <views:OnboardingView DataContext="{Binding Onboarding}" Visibility="{Binding IsOpen, Converter={StaticResource BoolToVis}}"/>
   </Grid>
   <ui:SnackbarPresenter x:Name="RootSnackbar" Grid.Column="0" Margin="0,0,20,54" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
-  <Border Grid.Row="1" Grid.ColumnSpan="1" Background="{DynamicResource PixelSurfaceHoverBrush}" BorderBrush="{DynamicResource PixelBorderBrush}" BorderThickness="0,1,0,0"><Grid Margin="7,0"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><Button Content="START" Click="DesktopHome_Click" Padding="12,3" Margin="0,0,5,0" VerticalAlignment="Center" Background="{DynamicResource PixelSurfaceBrush}" Foreground="{DynamicResource PixelTextBrush}" BorderBrush="{DynamicResource PixelBorderBrush}" FontSize="10"/><Button Grid.Column="1" Content="STORE" Click="DesktopStore_Click" Padding="12,3" Margin="0,0,5,0" VerticalAlignment="Center" Background="{DynamicResource PixelSurfaceBrush}" Foreground="{DynamicResource PixelTextBrush}" BorderBrush="{DynamicResource PixelBorderBrush}" FontSize="10"/><Button Grid.Column="2" Content="LIBRARY" Click="DesktopLibrary_Click" Padding="12,3" VerticalAlignment="Center" Background="{DynamicResource PixelSurfaceBrush}" Foreground="{DynamicResource PixelTextBrush}" BorderBrush="{DynamicResource PixelBorderBrush}" FontSize="10"/><Button Grid.Column="3" x:Name="LayoutModeButton" Content="FLOATING PANELS: OFF" Click="LayoutMode_Click" Padding="10,3" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{DynamicResource PixelSurfaceBrush}" Foreground="{DynamicResource PixelTextBrush}" BorderBrush="{DynamicResource PixelBorderBrush}" FontSize="10"/><TextBlock Grid.Column="4" Text="LUA DESKTOP  •  WINDOWS" Foreground="{DynamicResource PixelTextBrush}" FontSize="9" VerticalAlignment="Center" Margin="0,0,8,0"/></Grid></Border>
+  <Border Grid.Row="1" Grid.ColumnSpan="1" Background="{DynamicResource PixelSurfaceHoverBrush}" BorderBrush="{DynamicResource PixelBorderBrush}" BorderThickness="0,1,0,0"><Grid Margin="7,0"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><Button Content="⊞  START" Click="StartMenu_Click" Padding="12,3" Margin="0,0,5,0" VerticalAlignment="Center" Background="{DynamicResource PixelSurfaceBrush}" Foreground="{DynamicResource PixelTextBrush}" BorderBrush="{DynamicResource PixelBorderBrush}" FontSize="10" FontWeight="Bold"/><Button Grid.Column="1" Content="STORE" Click="DesktopStore_Click" Padding="12,3" Margin="0,0,5,0" VerticalAlignment="Center" Background="{DynamicResource PixelSurfaceBrush}" Foreground="{DynamicResource PixelTextBrush}" BorderBrush="{DynamicResource PixelBorderBrush}" FontSize="10"/><Button Grid.Column="2" Content="LIBRARY" Click="DesktopLibrary_Click" Padding="12,3" VerticalAlignment="Center" Background="{DynamicResource PixelSurfaceBrush}" Foreground="{DynamicResource PixelTextBrush}" BorderBrush="{DynamicResource PixelBorderBrush}" FontSize="10"/><Button Grid.Column="3" x:Name="LayoutModeButton" Content="FLOATING PANELS: OFF" Click="LayoutMode_Click" Padding="10,3" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{DynamicResource PixelSurfaceBrush}" Foreground="{DynamicResource PixelTextBrush}" BorderBrush="{DynamicResource PixelBorderBrush}" FontSize="10"/><TextBlock Grid.Column="4" Text="LUA DESKTOP  •  WINDOWS" Foreground="{DynamicResource PixelTextBrush}" FontSize="9" VerticalAlignment="Center" Margin="0,0,8,0"/></Grid></Border>
  </Grid>
 </ui:FluentWindow>
