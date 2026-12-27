@@ -231,7 +231,11 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     }
 
     private void DesktopSettings_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(SettingsView));
-    private void DesktopSetup_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(HomeView));
+    private void DesktopSetup_Click(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is MainViewModel viewModel)
+            viewModel.Onboarding.IsOpen = true;
+    }
     private void DesktopBuilds_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(BuildsView));
     private void DesktopMode_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(ModeView));
     private void DesktopPlugin_Click(object sender, RoutedEventArgs e) => ShowPage(typeof(PluginView));
