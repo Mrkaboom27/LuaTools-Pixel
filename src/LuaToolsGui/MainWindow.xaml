@@ -30,10 +30,32 @@
     </Border>
    </Canvas>
 
-   <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12,14,0,0" Padding="8"
-           Background="#D91B1B1B" BorderBrush="#55FFFFFF" BorderThickness="1" CornerRadius="10"
+   <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,12,0,0" Padding="2"
+           Background="Transparent" BorderThickness="0"
            Panel.ZIndex="20">
-    <UniformGrid Columns="2" Rows="5" Width="132">
+    <Border.Resources>
+     <Style TargetType="{x:Type Button}">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource PixelTextBrush}"/>
+      <Setter Property="Padding" Value="6"/>
+      <Setter Property="Margin" Value="2"/>
+      <Setter Property="MinWidth" Value="76"/>
+      <Setter Property="MinHeight" Value="70"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Style.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource PixelSurfaceHoverBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PixelAccentBrush}"/>
+       </Trigger>
+       <Trigger Property="IsPressed" Value="True">
+        <Setter Property="Background" Value="{DynamicResource PixelAccentBrush}"/>
+       </Trigger>
+      </Style.Triggers>
+     </Style>
+    </Border.Resources>
+    <UniformGrid Columns="2" Rows="5" Width="164">
      <Button Click="DesktopHome_Click" ToolTip="Home" Margin="3" Padding="7" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource PixelTextBrush}"><StackPanel><ui:SymbolIcon Symbol="Home24" FontSize="27" HorizontalAlignment="Center"/><TextBlock Text="Home" FontSize="10" HorizontalAlignment="Center"/></StackPanel></Button>
      <Button Click="DesktopStore_Click" ToolTip="Store" Margin="3" Padding="7" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource PixelTextBrush}"><StackPanel><ui:SymbolIcon Symbol="StoreMicrosoft24" FontSize="27" HorizontalAlignment="Center"/><TextBlock Text="Store" FontSize="10" HorizontalAlignment="Center"/></StackPanel></Button>
      <Button Click="DesktopLibrary_Click" ToolTip="Library" Margin="3" Padding="7" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource PixelTextBrush}"><StackPanel><ui:SymbolIcon Symbol="Library24" FontSize="27" HorizontalAlignment="Center"/><TextBlock Text="Library" FontSize="10" HorizontalAlignment="Center"/></StackPanel></Button>
@@ -59,7 +81,7 @@
        <TextBlock Text="LUA DESKTOP" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource PixelMutedTextBrush}"/>
        <TextBlock Text="Start" FontSize="25" FontWeight="SemiBold" Margin="0,2,0,0"/>
       </StackPanel>
-      <Button Grid.Column="1" Content="×" Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Top"
+      <Button Content="×" Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Top"
               Click="StartMenuClose_Click" Background="Transparent" BorderBrush="{DynamicResource PixelBorderBrush}"/>
      </Grid>
      <TextBlock Grid.Row="1" Text="PINNED" FontSize="10" FontWeight="Bold"
