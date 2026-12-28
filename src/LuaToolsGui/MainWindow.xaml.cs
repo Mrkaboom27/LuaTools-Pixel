@@ -32,7 +32,6 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         UpdateTaskbarClock();
         _taskbarClockTimer.Start();
 
-        StoreHost.Content = services.GetRequiredService<DownloadView>();
         LibraryHost.Content = services.GetRequiredService<HomeView>();
         WorkspaceTitle.Text = "HOME";
 
@@ -264,7 +263,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         StartMenuPanel.Visibility = Visibility.Collapsed;
         if (_compactPanels)
         {
-            StoreHost.Content = _services.GetRequiredService<DownloadView>();
+            StoreHost.Content ??= _services.GetRequiredService<DownloadView>();
             StoreWindow.Visibility = Visibility.Visible;
             FocusWindow(StoreWindow);
         }
@@ -324,6 +323,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             LayoutModeButton.Content = _compactPanels ? "FLOATING PANELS: ON" : "FLOATING PANELS: OFF";
             if (_compactPanels)
             {
+                StoreHost.Content ??= _services.GetRequiredService<DownloadView>();
                 StoreWindow.Visibility = Visibility.Visible;
                 LibraryWindow.Visibility = Visibility.Visible;
                 Canvas.SetLeft(StoreWindow, 24);
