@@ -17,6 +17,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private readonly Dictionary<string, Rect> _restoreBounds = new();
     private bool _compactPanels;
     private bool _isApplyingLayout;
+    private readonly System.Windows.Threading.DispatcherTimer _taskbarClockTimer = new();
 
     public MainWindow(MainViewModel viewModel, IServiceProvider services, SettingsService settings)
     {
@@ -25,6 +26,11 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         SettingsView.ApplySavedTheme();
         InitializeComponent();
         DataContext = viewModel;
+
+        _taskbarClockTimer.Interval = TimeSpan.FromSeconds(15);
+        _taskbarClockTimer.Tick += (_, _) => UpdateTaskbarClock();
+        UpdateTaskbarClock();
+        _taskbarClockTimer.Start();
 
         StoreHost.Content = services.GetRequiredService<DownloadView>();
         LibraryHost.Content = services.GetRequiredService<HomeView>();
@@ -211,6 +217,27 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             _restoreBounds.Remove(name);
         }
         FocusWindow(window);
+    }
+
+    private void UpdateTaskbarClock()
+    {
+        var now = DateTime.Now;
+        TaskbarClock.Text = now.ToString("h:mm tt");
+        TaskbarDate.Text = now.ToString("ddd, d MMM");
+    }
+
+    private void MainWindow_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        if (e.Key == System.Windows.Input.Key.Escape && StartMenuPanel.Visibility == Visibility.Visible)
+        {
+            StartMenuPanel.Visibility = Visibility.Collapsed;
+            e.Handled = true;
+        }
+        else if (e.Key == System.Windows.Input.Key.F1)
+        {
+            NavigateToHome();
+            e.Handled = true;
+        }
     }
 
     private void StartMenu_Click(object sender, RoutedEventArgs e)
