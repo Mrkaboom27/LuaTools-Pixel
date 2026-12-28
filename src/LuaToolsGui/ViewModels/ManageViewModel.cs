@@ -604,10 +604,13 @@ public partial class ManageViewModel : PagedListViewModel<LuaTileViewModel>
         {
             try
             {
-                // 1. Priority: warm cover images + names for the whole library (CDN-first, fast).
+                // 1. Warm only a small first batch of covers. Visible tiles resolve their own
+                //    covers as they enter the viewport, so downloading the entire library here wastes
+                //    bandwidth and disk I/O on images the user may never open.
+                //    Keep concurrency low for older CPUs, HDDs and slower connections.
                 await Parallel.ForEachAsync(
-                    appids,
-                    new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = cts.Token },
+                    appids.Take(12),
+                    new ParallelOptions { MaxDegreeOfParallelism = 2, CancellationToken = cts.Token },
                     async (appid, _) =>
                     {
                         try { await LuaTileViewModel.ResolveCoverFileAsync(appid, _appInfo, _covers); }
